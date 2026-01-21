@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>JavaScript Pop-up Demo</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 40px;
+        }
+        input[type="text"] {
+            width: 150px;
+            height: 25px;
+            margin: 0 10px;
+        }
+        button {
+            height: 30px;
+            padding: 0 10px;
+        }
+    </style>
+
+    <script>
+        // Function to display current date in textbox
+        function displayDate() {
+            var today = new Date();
+            var date = (today.getMonth() + 1) + "/" + 
+                       today.getDate() + "/" + 
+                       today.getFullYear();
+            document.getElementById("dateBox").value = date;
+        }
+
+        // Function to calculate factorial using prompt and alert
+        function calculateFactorial() {
+            var n = prompt("Enter a number to calculate its factorial:");
+            n = parseInt(n);
+
+            if (isNaN(n) || n < 0) {
+                alert("Please enter a valid non-negative number.");
+                return;
+            }
+
+            var fact = 1;
+            for (var i = 1; i <= n; i++) {
+                fact = fact * i;
+            }
+
+            alert("The factorial of " + n + " is " + fact + ".");
+        }
+    </script>
+</head>
+
+<body>
+
+    <h3>JavaScript with Pop-up Boxes</h3>
+
+    <button onclick="displayDate()">Display Date</button>
+    <input type="text" id="dateBox" readonly>
+    <button onclick="calculateFactorial()">Calculate Factorial</button>
+
+</body>
+</html>
